@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Farsan Hunter 🍛
+
+A hyper-local, AI-driven Progressive Web App that gamifies the experience of exploring Gujarati street food. Built with Next.js 15, TypeScript, and modern web technologies.
+
+## Features
+
+- 🤖 **AI Assistant Baka**: Culturally intelligent chatbot with Gujarati dialect support
+- 📸 **Food Verification**: AI-powered photo verification for earning digital stamps
+- 🗺️ **Location Intelligence**: Real-time vendor discovery within 2km radius
+- 🏆 **Gamification**: Leaderboards, achievements, and social features
+- 📱 **PWA Ready**: Installable app with offline functionality
+- 🎨 **Glassmorphism UI**: Modern Soft Bento design with smooth animations
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 with App Router, TypeScript, Tailwind CSS v4
+- **Animations**: Framer Motion for micro-interactions
+- **State Management**: Zustand for lightweight state management
+- **PWA**: next-pwa with service workers
+- **Database**: Supabase PostgreSQL with PostGIS and pgvector
+- **Authentication**: Clerk for social login and user management
+- **AI Services**: AWS Bedrock with Claude 3.5 Sonnet
+- **Maps**: Mapbox GL JS with custom styling
+- **Storage**: AWS S3 for image storage
+- **Real-time Data**: Serper Dev API for live vendor information
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ and npm
+- Supabase account and project
+- Clerk account for authentication
+- AWS account for Bedrock and S3
+- Mapbox account for maps
+- Serper Dev API key
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd farsan-hunter
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Fill in your API keys and configuration in `.env.local`
 
-## Learn More
+5. Run the development server:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+6. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy `.env.example` to `.env.local` and configure:
 
-## Deploy on Vercel
+- **Database**: Supabase URL and keys
+- **Authentication**: Clerk publishable and secret keys
+- **AWS**: Access keys, region, and S3 bucket name
+- **External APIs**: Serper API key and Mapbox access token
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/                 # Next.js App Router pages
+├── components/          # Reusable UI components
+│   ├── ui/             # Basic UI components
+│   └── layout/         # Layout components
+├── store/              # Zustand state management
+├── lib/                # Utility functions and configurations
+└── types/              # TypeScript type definitions
+```
+
+## PWA Features
+
+- ✅ Web App Manifest configured
+- ✅ Service Worker for offline functionality
+- ✅ Installable on mobile devices
+- ✅ Optimized caching strategies
+- ✅ Push notification ready
+
+## Development
+
+### Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+
+### Design System
+
+The app uses a custom design system based on:
+- **Glassmorphism**: Backdrop blur effects and transparent elements
+- **Soft Bento**: Modular card layouts with rounded corners
+- **Dark Theme**: Optimized for mobile viewing
+- **Micro-interactions**: Smooth animations with Framer Motion
+
+## Deployment
+
+The app is configured for deployment on Vercel with:
+- Automatic builds from Git
+- Environment variable management
+- PWA optimization
+- CDN distribution
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Acknowledgments
+
+- Built for exploring Gujarat's rich street food culture
+- Inspired by the need for authentic local food discovery
+- Powered by modern AI and web technologies

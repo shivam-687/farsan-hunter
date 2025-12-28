@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - Farsan Hunter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #f59e0b;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #cbd5e1;
+        }
+        
+        .features {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .features h3 {
+            color: #f59e0b;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .features ul {
+            list-style: none;
+        }
+        
+        .features li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #e2e8f0;
+        }
+        
+        .features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .retry-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+        
+        .retry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+        
+        .retry-btn:active {
+            transform: translateY(0);
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 10px;
+            color: #fca5a5;
+        }
+        
+        .loading {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #f59e0b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🍛</div>
+        <h1>You're Offline</h1>
+        <p>Don't worry! You can still explore some features of Farsan Hunter while offline.</p>
+        
+        <div class="features">
+            <h3>Available Offline:</h3>
+            <ul>
+                <li>View cached vendor information</li>
+                <li>Browse your collected stamps</li>
+                <li>Check your achievements</li>
+                <li>View saved taste preferences</li>
+            </ul>
+        </div>
+        
+        <button class="retry-btn" onclick="checkConnection()">
+            Try Again
+        </button>
+        
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Checking connection...</p>
+        </div>
+        
+        <div class="status" id="status" style="display: none;"></div>
+    </div>
+
+    <script>
+        function checkConnection() {
+            const loading = document.querySelector('.loading');
+            const button = document.querySelector('.retry-btn');
+            const status = document.getElementById('status');
+            
+            loading.style.display = 'block';
+            button.style.display = 'none';
+            status.style.display = 'none';
+            
+            // Check if we're back online
+            if (navigator.onLine) {
+                // Try to fetch a small resource to verify connectivity
+                fetch('/', { method: 'HEAD', cache: 'no-cache' })
+                    .then(() => {
+                        // Connection restored, reload the page
+                        window.location.reload();
+                    })
+                    .catch(() => {
+                        showStatus('Still offline. Please check your internet connection.', 'error');
+                    });
+            } else {
+                showStatus('No internet connection detected.', 'error');
+            }
+        }
+        
+        function showStatus(message, type) {
+            const loading = document.querySelector('.loading');
+            const button = document.querySelector('.retry-btn');
+            const status = document.getElementById('status');
+            
+            loading.style.display = 'none';
+            button.style.display = 'inline-block';
+            status.style.display = 'block';
+            status.textContent = message;
+            
+            if (type === 'success') {
+                status.style.background = 'rgba(16, 185, 129, 0.1)';
+                status.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                status.style.color = '#6ee7b7';
+            } else {
+                status.style.background = 'rgba(239, 68, 68, 0.1)';
+                status.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                status.style.color = '#fca5a5';
+            }
+        }
+        
+        // Listen for online/offline events
+        window.addEventListener('online', () => {
+            showStatus('Connection restored! Refreshing...', 'success');
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        });
+        
+        window.addEventListener('offline', () => {
+            showStatus('Connection lost.', 'error');
+        });
+        
+        // Auto-check connection every 30 seconds
+        setInterval(() => {
+            if (navigator.onLine) {
+                fetch('/', { method: 'HEAD', cache: 'no-cache' })
+                    .then(() => {
+                        window.location.reload();
+                    })
+                    .catch(() => {
+                        // Still offline
+                    });
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
